@@ -1,5 +1,5 @@
 const FIELDS = [
-  ["project", "Project"], ["county", "County"], ["size", "Rough size"], ["budget", "Rough budget"],
+  ["kind", "Type of project"], ["project", "Project"], ["county", "County"], ["size", "Rough size"], ["budget", "Rough budget"],
   ["timeline", "Hopes to start"], ["survey", "Has a survey"], ["name", "Name"], ["email", "Email"],
   ["phone", "Phone"], ["reach", "Best way and time"], ["heard", "Heard about JKA from"], ["notes", "Anything else"],
 ];
@@ -23,7 +23,7 @@ export default {
 
     const body = FIELDS.map(([k, label]) => `${label}: ${clean(form.get(k)) || "-"}`).join("\n\n")
       + `\n\n--\nSent from the inquiry form at jameskehlarchitects.com on ${new Date().toISOString()}.`;
-    const subject = `New inquiry: ${oneLine(form.get("county")) || "Ohio"}, ${oneLine(form.get("name"))}`;
+    const subject = `New inquiry: ${oneLine(form.get("kind")) ? oneLine(form.get("kind")) + ", " : ""}${oneLine(form.get("county")) || "Ohio"}, ${oneLine(form.get("name"))}`;
     try {
       // Relay to the Apps Script web app in James's Google account, which emails the inquiry to him.
       const r = await fetch(env.SCRIPT_URL, {
