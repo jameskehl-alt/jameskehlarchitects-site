@@ -110,7 +110,7 @@ b, strong { font-weight: 500; }
 .prose li { margin-top: 6px; padding-left: 2px; }
 .prose li::marker { color: var(--sage); font-weight: 400; }
 .prose ol li::marker { color: var(--soft); font-size: 14px; }
-.prose a, .byline a, .form-note a, .form-err a { text-decoration: underline; text-decoration-color: #9b9a94; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose a, .byline a, .form-note a, .form-err a, .offer a:not(.btn) { text-decoration: underline; text-decoration-color: #9b9a94; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .prose a:hover, .byline a:hover { text-decoration-color: var(--ink); }
 .byline { color: var(--soft); font-size: 15px; line-height: 1.6; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
 
