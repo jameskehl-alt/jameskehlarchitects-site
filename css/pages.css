@@ -242,3 +242,12 @@ b, strong { font-weight: 500; }
 .ba .caps{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.88);color:#1f1f1d;padding:3px 8px;font-size:11px;letter-spacing:.12em}
 .ba figcaption{grid-column:1/-1;font-size:14px;color:#1f1f1d;margin-top:4px}
 @media (max-width:600px){.ba{grid-template-columns:1fr}}
+
+/* Offer box on guides: turns a reader into an inquiry */
+.offer { background: var(--stone); border-left: 3px solid var(--sage); padding: 22px 24px; margin: 28px 0; }
+.offer p { margin: 0 0 14px; }
+.offer .offer-h { font-family: var(--serif); font-size: 1.45rem; line-height: 1.25; margin: 0 0 8px; color: var(--ink); }
+.offer .offer-acts { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 0; }
+.offer .offer-acts a:not(.btn) { color: var(--ink); }
+.offer.slim { padding: 14px 18px; margin: 0 0 26px; }
+.offer.slim p { margin: 0; }
