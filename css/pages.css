@@ -251,3 +251,4 @@ b, strong { font-weight: 500; }
 .offer .offer-acts a:not(.btn) { color: var(--ink); }
 .offer.slim { padding: 14px 18px; margin: 0 0 26px; }
 .offer.slim p { margin: 0; }
+.lede-act { margin-top: 22px; }
