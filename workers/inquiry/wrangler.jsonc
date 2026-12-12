@@ -9,5 +9,8 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "routes": [{ "pattern": "jameskehlarchitects.com/api/inquiry", "zone_name": "jameskehlarchitects.com" }],
+  // served only on the route above: no public *.workers.dev address or preview links (security review 12 Dec 2026, S32)
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": { "enabled": true }
 }
