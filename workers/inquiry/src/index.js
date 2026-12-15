@@ -6,6 +6,21 @@ const FIELDS = [
 const clean = (v, n = 3000) => String(v || "").replace(/[\r\0]/g, "").trim().slice(0, n);
 const oneLine = (v) => clean(v, 200).replace(/\n/g, " ");
 
+// Where the visitor first came from (js/src.js on every page, 14 Dec 2026), read into a Pipeline channel:
+// website, listing (Google Business Profile), ai (an AI assistant), referral, outreach. The form's own "heard" answer wins.
+const AI = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|copilot\.microsoft\.com|gemini\.google\.com|you\.com|meta\.ai)$/;
+function channelOf(ref, utm, heard) {
+  const h = heard.toLowerCase(), u = utm.toLowerCase(), r = ref.toLowerCase();
+  if (h.includes("ai assistant")) return "ai";
+  if (h.includes("google maps")) return "listing";
+  if (h.includes("builder") || h.includes("friend") || h.includes("past client")) return "referral";
+  if (/chatgpt|openai|perplexity|claude|copilot|gemini/.test(u) || AI.test(r)) return "ai";
+  if (/gbp|google.?business|maps|listing/.test(u) || /^maps\.google\./.test(r)) return "listing";
+  if (/outreach|email/.test(u)) return "outreach";
+  if (r && !/(^|\.)google\.|(^|\.)bing\.com$|duckduckgo\.com$|yahoo\.com$/.test(r)) return "referral";
+  return "website";
+}
+
 // Per-address rate limit (security review 12 Dec 2026, S32): at most LIMIT inquiries an hour from one address, counted in the
 // Cache API of the data centre that takes the request (no KV or binding needed; best effort, not a global count). The address is
 // kept only as a hash in the cache key.
@@ -40,7 +55,14 @@ export default {
     const email = oneLine(form.get("email"));
     if (!clean(form.get("project")) || !oneLine(form.get("name")) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return done(false, 400);
 
+    const ref = oneLine(form.get("src_ref")), utm = oneLine(form.get("src_utm"));
+    const found = [
+      `Channel: ${channelOf(ref, utm, oneLine(form.get("heard")))}`,
+      `First page seen: ${oneLine(form.get("src_page")) || "-"}${oneLine(form.get("src_date")) ? " on " + oneLine(form.get("src_date")) : ""}`,
+      `Came from: ${ref || "typed the address, a bookmark or an app (no referrer)"}`,
+    ].concat(utm ? [`Link tag: ${utm}`] : []).join("\n");
     const body = FIELDS.map(([k, label]) => `${label}: ${clean(form.get(k)) || "-"}`).join("\n\n")
+      + `\n\n--\nHow they found JKA (for the Pipeline)\n${found}`
       + `\n\n--\nSent from the inquiry form at jameskehlarchitects.com on ${new Date().toISOString()}.`;
     const subject = `New inquiry: ${oneLine(form.get("kind")) ? oneLine(form.get("kind")) + ", " : ""}${oneLine(form.get("county")) || "Ohio"}, ${oneLine(form.get("name"))}`;
     try { if (await overLimit(request)) return done(false, 429); } catch (e) { console.log("rate check failed", e && e.message); }
