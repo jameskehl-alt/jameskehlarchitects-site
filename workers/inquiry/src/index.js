@@ -1,7 +1,7 @@
 const FIELDS = [
   ["kind", "Type of project"], ["project", "Project"], ["county", "County"], ["size", "Rough size"], ["budget", "Rough budget"],
   ["timeline", "Hopes to start"], ["survey", "Has a survey"], ["name", "Name"], ["email", "Email"],
-  ["phone", "Phone"], ["reach", "Best way and time"], ["heard", "Heard about JKA from"], ["notes", "Anything else"],
+  ["phone", "Phone"], ["reach", "Best way and time"], ["heard", "Heard about JKA from"], ["ai_ask", "What they asked the AI"], ["notes", "Anything else"],
 ];
 const clean = (v, n = 3000) => String(v || "").replace(/[\r\0]/g, "").trim().slice(0, n);
 const oneLine = (v) => clean(v, 200).replace(/\n/g, " ");
