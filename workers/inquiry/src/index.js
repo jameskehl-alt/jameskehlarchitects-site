@@ -72,9 +72,13 @@ export default {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token: env.RELAY_TOKEN, subject, body, replyTo: email }),
-        redirect: "follow",
+        redirect: "manual",
       });
-      const res = await r.json().catch(() => ({}));
+      // Apps Script answers a POST with a 302 to script.googleusercontent.com, which must be read with a GET; following it
+      // as a POST lands on "Page Not Found", which is why every inquiry failed until 15 Dec 2026.
+      const loc = r.status >= 300 && r.status < 400 ? r.headers.get("Location") : null;
+      const out = loc ? await fetch(loc, { redirect: "follow" }) : r;
+      const res = await out.json().catch(() => ({}));
       if (!res.ok) throw new Error("relay said " + JSON.stringify(res));
       return done(true);
     } catch (e) {
