@@ -252,3 +252,4 @@ b, strong { font-weight: 500; }
 .offer.slim { padding: 14px 18px; margin: 0 0 26px; }
 .offer.slim p { margin: 0; }
 .lede-act { margin-top: 22px; }
+.intro-fig.photo .fig-note { position: absolute; left: 0; bottom: 0; margin: 0; padding: 4px 10px; font-size: 12px; line-height: 1.4; color: #fff; background: rgba(20,20,18,.55); }
