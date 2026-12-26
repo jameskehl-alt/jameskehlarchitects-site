@@ -84,6 +84,7 @@ b, strong { font-weight: 500; }
 .open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); padding-block: clamp(24px, 3vw, 40px) clamp(20px, 2.4vw, 32px); }
 .open-text { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .open h1 { font-size: clamp(35px, 3.7vw, 53px); line-height: 1.06; margin-top: 16px; }
+.open .lead-line { font-size: clamp(22px, 1.75vw, 25px); line-height: 1.3; margin-top: 18px; }
 .open .intro { font-size: 16px; color: var(--soft); margin-top: 18px; max-width: 34em; }
 .open .intro + .intro { margin-top: 12px; }
 .creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
@@ -98,6 +99,14 @@ b, strong { font-weight: 500; }
 .open-img .cap span.on { opacity: 1; }
 @media (max-width: 900px) { .open { grid-template-columns: 1fr; } .open-img { min-height: 0; max-height: none; height: auto; aspect-ratio: 4 / 3; } }
 @media (prefers-reduced-motion: reduce) { .open-img img, .open-img .cap span { transition: none; } }
+
+/* ---------- What clients say: one sentence from each letter, linked to the full words in Profile ---------- */
+.said { margin-top: -8px; margin-bottom: clamp(24px, 2.8vw, 36px); }
+.said ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); border-top: 1px solid var(--line); }
+.said a { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; height: 100%; padding-block: 14px 0; }
+.said q { quotes: none; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.5vw, 22px); line-height: 1.32; text-wrap: pretty; }
+.said a:hover q { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (max-width: 760px) { .said ul { grid-template-columns: 1fr; border-top: 0; } .said a { gap: 6px; padding-block: 14px; border-top: 1px solid var(--line); } }
 
 /* ---------- Two doors ---------- */
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 56px); margin-bottom: clamp(28px, 3.4vw, 44px); }
@@ -268,6 +277,7 @@ blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(2
         <h1 class="serif">Inspirational architecture that feels like home.</h1>
         <p class="intro">James Kehl Architects designs timeless homes and the places where people gather, shop and work, pursuing lightness, warmth and a refined character in every detail. The work spans the modern and the classic: new houses and careful renovations, and restaurants, stores and offices fitted out in leased space. The firm also draws permit sets for additions, garages, pole barns and site plans for owners, builders and businesses anywhere in Ohio.</p>
         <p class="intro">JKA is a solo practice. James leads every project personally, from the first conversation through construction.</p>
+        <p class="lead-line serif">Drawings in 3-4 weeks.</p>
       </div>
       <dl class="creds">
         <div><dt class="caps">Licensed</dt><dd>Ohio &amp; California</dd></div>
@@ -283,6 +293,14 @@ blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(2
       <img src="img/sunrose-bar.jpg" srcset="img/w/sunrose-bar-400.jpg 400w, img/w/sunrose-bar-640.jpg 640w, img/w/sunrose-bar-960.jpg 960w, img/w/sunrose-bar-1280.jpg 1280w, img/w/sunrose-bar-1600.jpg 1600w, img/sunrose-bar.jpg 2000w" sizes="(max-width: 900px) 100vw, 61vw" alt="Restaurant bar in Los Angeles: a long oak bar with a marble top and bentwood stools under a row of frosted glass cabinets" loading="lazy" data-cap="Restaurant &middot; Los Angeles">
       <div class="cap"><span class="on">Residence &middot; Granville, Ohio</span></div>
     </div>
+  </section>
+
+  <section class="wrap said" aria-label="What clients say">
+    <ul>
+      <li><a href="#clients"><q>“James made the process as seamless and wonderful as possible!”</q><span class="caps">Renovation &amp; addition &middot; California</span></a></li>
+      <li><a href="#clients"><q>“The level of detail, skill, thoughtfulness, and oversight he brings to our project goes beyond what is required.”</q><span class="caps">New residence &middot; Ohio</span></a></li>
+      <li><a href="#clients"><q>“His expert knowledge of building codes and creative problem-solving design skills were key to the success of our project.”</q><span class="caps">Addition &middot; California</span></a></li>
+    </ul>
   </section>
 
   <nav class="wrap doors" aria-label="Start here">
@@ -403,7 +421,7 @@ blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(2
             <li><b>University of Cincinnati</b><span>Bachelor of Science in Architecture</span></li>
           </ul>
         </div>
-        <div class="quotes">
+        <div class="quotes" id="clients">
           <blockquote>
             <p>“If I could give more stars I would! James is a rockstar architect and designer. He’s a great listener, communicator, and will get the job done. He goes above and beyond to make sure you are getting what you want and need. He is an incredible liaison with contractors and vendors; watches budget and costs carefully, and is VERY honest! Our home is beautiful… James made the process as seamless and wonderful as possible!”</p>
             <span class="caps">Renovation &amp; addition &middot; California</span>
