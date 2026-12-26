@@ -12,10 +12,10 @@
         utm: [q.get("utm_source"), q.get("utm_medium"), q.get("utm_campaign")].filter(Boolean).join(" / ") };
       localStorage.setItem(K, JSON.stringify(have));
     }
-    var f = document.getElementById("inq");
-    if (!f) return;
+    document.querySelectorAll("#inq, .s-sign").forEach(function (f) {   // the inquiry form and the Plan Shop sign-ups
     var put = function (n, v) { var i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = String(v || "").slice(0, 200); f.appendChild(i); };
     put("src_page", have.page); put("src_ref", have.ref); put("src_utm", have.utm);
     put("src_date", new Date(have.t).toISOString().slice(0, 10));
+    });
   } catch (e) {}
 })();
