@@ -40,6 +40,41 @@ async function overLimit(request) {
   return false;
 }
 
+// Relay to the Apps Script web app in James's Google account, which emails the message to him.
+async function relay(env, message) {
+  const r = await fetch(env.SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token: env.RELAY_TOKEN, ...message }),
+    redirect: "manual",
+  });
+  // Apps Script answers a POST with a 302 to script.googleusercontent.com, which must be read with a GET; following it
+  // as a POST lands on "Page Not Found", which is why every inquiry failed until 15 Dec 2026.
+  const loc = r.status >= 300 && r.status < 400 ? r.headers.get("Location") : null;
+  const out = loc ? await fetch(loc, { redirect: "follow" }) : r;
+  const res = await out.json().catch(() => ({}));
+  if (!res.ok) throw new Error("relay said " + JSON.stringify(res));
+}
+
+// Plan Shop sign-ups (/plan-shop/ and each plan's page): an email address and nothing else, emailed to James with the subject
+// "Plan Shop sign-up" so they can be found together when the plans go on sale. Not an inquiry, so it stays out of the Pipeline.
+async function planShop(request, env, form, email, wantsJson) {
+  const say = (ok, status, text) => wantsJson ? Response.json({ ok }, { status }) : new Response(text, { status });
+  const sorry = "Sorry, that did not go through. Please email james@jameskehlarchitects.com.";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say(false, 400, "Please go back and check the email address.");
+  try { if (await overLimit(request)) return say(false, 429, sorry); } catch (e) { console.log("rate check failed", e && e.message); }
+  const plan = oneLine(form.get("plan")) || "any plan";
+  const body = [`Email: ${email}`, `Plan: ${plan}`, `First page seen: ${oneLine(form.get("src_page")) || "-"}`, `Came from: ${oneLine(form.get("src_ref")) || "-"}`,
+    "", "They asked for one email when the plans go on sale. Nothing to do until then.", `Sent from the Plan Shop at jameskehlarchitects.com on ${new Date().toISOString()}.`].join("\n");
+  try {
+    await relay(env, { subject: `Plan Shop sign-up: ${plan}, ${email}`, body, replyTo: email });
+    return say(true, 200, "Thank you. You will get one email when the plans go on sale.");
+  } catch (e) {
+    console.log("relay failed", e && e.message);
+    return say(false, 502, sorry);
+  }
+}
+
 export default {
   async fetch(request, env) {
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
@@ -53,6 +88,7 @@ export default {
     try { form = await request.formData(); } catch { return done(false, 400); }
     if (clean(form.get("website"))) return done(true);               // honeypot: quietly accept bots
     const email = oneLine(form.get("email"));
+    if (oneLine(form.get("form")) === "plan-shop") return planShop(request, env, form, email, wantsJson);
     if (!clean(form.get("project")) || !oneLine(form.get("name")) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return done(false, 400);
 
     const ref = oneLine(form.get("src_ref")), utm = oneLine(form.get("src_utm"));
@@ -67,19 +103,7 @@ export default {
     const subject = `New inquiry: ${oneLine(form.get("kind")) ? oneLine(form.get("kind")) + ", " : ""}${oneLine(form.get("county")) || "Ohio"}, ${oneLine(form.get("name"))}`;
     try { if (await overLimit(request)) return done(false, 429); } catch (e) { console.log("rate check failed", e && e.message); }
     try {
-      // Relay to the Apps Script web app in James's Google account, which emails the inquiry to him.
-      const r = await fetch(env.SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: env.RELAY_TOKEN, subject, body, replyTo: email }),
-        redirect: "manual",
-      });
-      // Apps Script answers a POST with a 302 to script.googleusercontent.com, which must be read with a GET; following it
-      // as a POST lands on "Page Not Found", which is why every inquiry failed until 15 Dec 2026.
-      const loc = r.status >= 300 && r.status < 400 ? r.headers.get("Location") : null;
-      const out = loc ? await fetch(loc, { redirect: "follow" }) : r;
-      const res = await out.json().catch(() => ({}));
-      if (!res.ok) throw new Error("relay said " + JSON.stringify(res));
+      await relay(env, { subject, body, replyTo: email });
       return done(true);
     } catch (e) {
       console.log("relay failed", e && e.message);
