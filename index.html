@@ -106,14 +106,6 @@ b, strong { font-weight: 500; }
 @media (max-width: 900px) { .open { grid-template-columns: 1fr; } .open-img { min-height: 0; max-height: none; height: auto; aspect-ratio: 4 / 3; } }
 @media (prefers-reduced-motion: reduce) { .open-img img, .open-img .cap span { transition: none; } }
 
-/* ---------- What clients say: one sentence from each letter, linked to the full words in Profile ---------- */
-.said { margin-top: -8px; margin-bottom: clamp(24px, 2.8vw, 36px); }
-.said ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); border-top: 1px solid var(--line); }
-.said a { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; height: 100%; padding-block: 14px 0; }
-.said q { quotes: none; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.5vw, 22px); line-height: 1.32; text-wrap: pretty; }
-.said a:hover q { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-@media (max-width: 760px) { .said ul { grid-template-columns: 1fr; border-top: 0; } .said a { gap: 6px; padding-block: 14px; border-top: 1px solid var(--line); } }
-
 /* ---------- Two doors ---------- */
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 56px); margin-bottom: clamp(28px, 3.4vw, 44px); }
 .door { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 16px; border-top: 1px solid var(--ink); padding-block: 14px 18px; }
@@ -308,14 +300,6 @@ blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(2
     </div>
   </section>
 
-  <section class="wrap said" aria-label="What clients say">
-    <ul>
-      <li><a href="#clients"><q>“James made the process as seamless and wonderful as possible!”</q><span class="caps">Renovation &amp; addition &middot; California</span></a></li>
-      <li><a href="#clients"><q>“The level of detail, skill, thoughtfulness, and oversight he brings to our project goes beyond what is required.”</q><span class="caps">New residence &middot; Ohio</span></a></li>
-      <li><a href="#clients"><q>“His expert knowledge of building codes and creative problem-solving design skills were key to the success of our project.”</q><span class="caps">Addition &middot; California</span></a></li>
-    </ul>
-  </section>
-
   <nav class="wrap doors" aria-label="Start here">
     <a class="door" href="/custom-home-architect-ohio/"><span class="serif">Design a home</span><span class="d-line">A new house, designed with its interiors and landscape.</span></a>
     <a class="door" href="/commercial-architect-ohio/"><span class="serif">Fit out a business</span><span class="d-line">Restaurants, stores and offices in leased space, anywhere in Ohio.</span></a>
@@ -431,7 +415,6 @@ blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(2
           </div>
           <ul class="career">
             <li><b>HGA</b><span>Associate, arts, community &amp; education practice. AIA Minnesota Honor Award.</span></li>
-            <li><b>Matt Peterson Studio</b><span>Project manager, luxury custom residence</span></li>
             <li><b>Studio William Hefner</b><span>Project architect, high-end residential</span></li>
             <li><b>Kohn Pedersen Fox &middot; REX</b><span>Design</span></li>
             <li><b>Yale School of Architecture</b><span>Master of Architecture</span></li>
